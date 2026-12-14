@@ -6,11 +6,11 @@
 /*   By: rodcaeta <rodcaeta@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 12:42:21 by rodcaeta          #+#    #+#             */
-/*   Updated: 2026/12/12 16:08:54 by rodcaeta         ###   ########.fr       */
+/*   Updated: 2026/12/14 12:31:23 by rodcaeta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../include/codexion.h"
+#include "../include/codexion.h"
 
 //o numero de parametros sao 9 todos ints
 

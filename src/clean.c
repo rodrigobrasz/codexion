@@ -1,16 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   free.c                                             :+:      :+:    :+:   */
+/*   clean.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: rodcaeta <rodcaeta@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 00:09:36 by rodcaeta          #+#    #+#             */
-/*   Updated: 2026/12/12 15:36:00 by rodcaeta         ###   ########.fr       */
+/*   Updated: 2026/12/14 12:31:31 by rodcaeta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../include/codexion.h"
+#include "../include/codexion.h"
 
 void	free_dongles(pthread_mutex_t *dongles, int n)
 {
