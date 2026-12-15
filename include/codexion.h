@@ -6,7 +6,7 @@
 /*   By: rodcaeta <rodcaeta@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 12:37:51 by rodcaeta          #+#    #+#             */
-/*   Updated: 2026/12/15 15:32:02 by rodcaeta         ###   ########.fr       */
+/*   Updated: 2026/12/15 16:19:43 by rodcaeta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,21 @@ typedef enum e_scheduler
 	EDF
 }	t_scheduler;
 
+typedef struct	s_node
+{
+	long		*priority;
+	int			id;
+}				t_node;
+
+typedef struct	s_heap
+{
+	t_node		*items;
+	int			size;
+	int			capacity;
+	char		*scheduler;
+}				t_heap;
+
+
 typedef struct	s_config
 {
 	int			n_coders;
@@ -50,6 +65,7 @@ typedef struct	s_dongle
 	int				occupied;
 	pthread_mutex_t	mutex;
 	pthread_cond_t	cond;
+	t_heap			*heap;
 }				t_dongle;
 
 typedef struct		s_coders
@@ -69,6 +85,8 @@ t_dongle 		*create_dongles(int n);
 void	print_array(t_coder *coders, t_dongle *dongles, int n);
 
 //heap
+void	heap_clean(t_heap *heap);
+int	heap_init(t_heap *heap, int capacity);
 
 
 #endif
