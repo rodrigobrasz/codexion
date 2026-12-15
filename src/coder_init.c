@@ -6,26 +6,42 @@
 /*   By: rodcaeta <rodcaeta@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 18:39:28 by rodcaeta          #+#    #+#             */
-/*   Updated: 2026/12/15 12:10:13 by rodcaeta         ###   ########.fr       */
+/*   Updated: 2026/12/15 15:23:16 by rodcaeta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/codexion.h"
 
+static int	init_dongle(t_dongle *dongle, int id)
+{
+	dongle->id = id;
+	dongle->occupied = 0;
+	dongle->avaliable_at = 0;
+	dongle->queue = NULL;
+	if (pthread_mutex_init(&dongle->mutex, NULL) != 0)
+		return (1);
+	if (pthread_cond_init(&dongle->cond, NULL) != 0)
+		return(pthread_mutex_destroy(&dongle->mutex), 1);
+	return (0);
+}
+
+
 t_dongle *create_dongles(int n)
 {
 	t_dongle	*dongles;
-	int 		i;
+	int			i;
 
+	if (n <= 0)
+		return (NULL);
 	dongles = malloc(sizeof(t_dongle) * n);
 	if (!dongles)
 		return (NULL);
 	i = 0;
-	while (i < n)
+	while(i <= n)
 	{
-		dongles[i].id = i + 1;
-		dongles[i].occupied = 0;
-		dongles[i].avaliable_at = 0;
+		if (!init_dongle(&dongles[i], i + 1))
+			return (free_dongles(dongles, i), NULL);
+		i++;
 	}
 	return (dongles);
 }

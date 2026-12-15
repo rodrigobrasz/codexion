@@ -6,7 +6,7 @@
 /*   By: rodcaeta <rodcaeta@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 12:34:39 by rodcaeta          #+#    #+#             */
-/*   Updated: 2026/12/12 16:49:29 by rodcaeta         ###   ########.fr       */
+/*   Updated: 2026/12/15 14:13:19 by rodcaeta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,13 @@ int parse_config(t_config *config, char **argv)
 		|| config->time_to_burnout == -1 || config->time_to_compile == -1
 		|| config->time_to_debug == -1 || config->time_to_refactor == -1)
 		return(1);
-	return (0);
+
+	if (argv[8] == "fifo")
+		config->scheduler = 0;
+	else if (argv[8] == "EDF")
+		config->scheduler = 1;
+
+		return (0);
 }
 
 int	main(int argc, char **argv)

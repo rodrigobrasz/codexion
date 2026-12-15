@@ -6,7 +6,7 @@
 /*   By: rodcaeta <rodcaeta@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 00:09:36 by rodcaeta          #+#    #+#             */
-/*   Updated: 2026/12/15 12:03:37 by rodcaeta         ###   ########.fr       */
+/*   Updated: 2026/12/15 13:53:43 by rodcaeta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ void	free_dongles(t_dongle *dongles, int n)
 	i = 0;
 	while(i < n)
 	{
-		pthread_mutex_destroy(&dongles[i].cond);
+		pthread_cond_destroy(&dongles[i].cond);
 		pthread_mutex_destroy(&dongles[i].mutex);
 		i++;
 	}

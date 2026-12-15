@@ -6,7 +6,7 @@
 /*   By: rodcaeta <rodcaeta@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 12:37:51 by rodcaeta          #+#    #+#             */
-/*   Updated: 2026/12/15 13:48:30 by rodcaeta         ###   ########.fr       */
+/*   Updated: 2026/12/15 14:41:25 by rodcaeta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,7 +79,7 @@ int int_check(const char *str);
 
 void			free_dongles(t_dongle *dongles, int n);
 t_coder 		*create_coders(pthread_mutex_t *dongles, int n);
-t_dongle		*create_dongles(int n);
+t_dongle 		*create_dongles(int n);
 void	print_array(t_coder *coders, pthread_mutex_t *dongles, int n);
 
 //heap
