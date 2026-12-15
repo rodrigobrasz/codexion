@@ -1,8 +1,8 @@
 NAME = codexion
 CC = cc
 CFLAGS = -Wall -Wextra -Werror -pthread -I./include
-SRCS = main.c src/coder_init.c src/parse/parse.c \
-	src/utils/free.c src/utils/split.c src/utils/utils.c
+SRCS = main.c src/coder_init.c src/parse.c \
+	src/clean.c src/utils.c
 OBJS = $(SRCS:.c=.o)
 
 all: $(NAME)
