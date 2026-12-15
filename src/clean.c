@@ -6,18 +6,22 @@
 /*   By: rodcaeta <rodcaeta@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 00:09:36 by rodcaeta          #+#    #+#             */
-/*   Updated: 2026/12/14 12:31:31 by rodcaeta         ###   ########.fr       */
+/*   Updated: 2026/12/15 12:03:37 by rodcaeta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/codexion.h"
 
-void	free_dongles(pthread_mutex_t *dongles, int n)
+void	free_dongles(t_dongle *dongles, int n)
 {
-	while(n > 0)
+	int	i;
+
+	i = 0;
+	while(i < n)
 	{
-		n--;
-		pthread_mutex_destroy(&dongles[n]);
+		pthread_mutex_destroy(&dongles[i].cond);
+		pthread_mutex_destroy(&dongles[i].mutex);
+		i++;
 	}
 	free(dongles);
 }

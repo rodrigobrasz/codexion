@@ -6,26 +6,26 @@
 /*   By: rodcaeta <rodcaeta@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 18:39:28 by rodcaeta          #+#    #+#             */
-/*   Updated: 2026/12/13 13:08:44 by rodcaeta         ###   ########.fr       */
+/*   Updated: 2026/12/15 12:10:13 by rodcaeta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/codexion.h"
 
-pthread_mutex_t *create_dongles(int n)
+t_dongle *create_dongles(int n)
 {
-	pthread_mutex_t	*dongles;
-	int 	i;
+	t_dongle	*dongles;
+	int 		i;
 
-	dongles = malloc(sizeof(pthread_mutex_t) * n);
+	dongles = malloc(sizeof(t_dongle) * n);
 	if (!dongles)
 		return (NULL);
 	i = 0;
 	while (i < n)
 	{
-		if(pthread_mutex_init(&dongles[i], NULL) != 0)
-			return (free_dongles(dongles, i), NULL);
-		i++;
+		dongles[i].id = i + 1;
+		dongles[i].occupied = 0;
+		dongles[i].avaliable_at = 0;
 	}
 	return (dongles);
 }

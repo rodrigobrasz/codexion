@@ -6,7 +6,7 @@
 /*   By: rodcaeta <rodcaeta@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 12:37:51 by rodcaeta          #+#    #+#             */
-/*   Updated: 2026/12/13 13:06:58 by rodcaeta         ###   ########.fr       */
+/*   Updated: 2026/12/15 13:48:30 by rodcaeta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,10 +19,17 @@
 # include <limits.h>
 # include <stdlib.h>
 # include <string.h>
+# include <limits.h>
 
 # define ARG_ERROR "Wrong number of arguments: Expected 9 arguments"
 # define INT_ERROR "Invalid Number"
 # define SCHEDULER "fifo"
+
+typedef enum e_scheduler
+{
+	FIFO,
+	EDF
+}	t_scheduler;
 
 typedef struct	s_config
 {
@@ -36,22 +43,46 @@ typedef struct	s_config
 	char		*scheduler;
 }				t_config;
 
-
 typedef struct		s_coders
 {
 	int				id;
-	pthread_mutex_t	*right_dongle;
-	pthread_mutex_t	*left_dongle;
+	t_dongle	*right_dongle;
+	t_dongle	*left_dongle;
 }					t_coder;
+
+typedef struct	s_dongle
+{
+	int				id;
+	long			avaliable_at;
+	int				occupied;
+	pthread_mutex_t	mutex;
+	pthread_cond_t	cond;
+	t_heap			*queue;
+}				t_dongle;
+
+typedef struct	s_heap
+{
+	...
+}				t_heap;
+
+
+typedef struct	s_node;
+{
+	...
+}				t_node;
+
+
 
 //parse
 void parse_param(int argc, char *argv);
 int int_check(const char *str);
 
-void			free_dongles(pthread_mutex_t *dongles, int n);
+void			free_dongles(t_dongle *dongles, int n);
 t_coder 		*create_coders(pthread_mutex_t *dongles, int n);
-pthread_mutex_t *create_dongles(int n);
+t_dongle		*create_dongles(int n);
 void	print_array(t_coder *coders, pthread_mutex_t *dongles, int n);
+
+//heap
 
 
 #endif
