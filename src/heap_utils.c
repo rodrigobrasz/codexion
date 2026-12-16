@@ -6,7 +6,7 @@
 /*   By: rodcaeta <rodcaeta@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 15:42:04 by rodcaeta          #+#    #+#             */
-/*   Updated: 2026/12/15 17:48:25 by rodcaeta         ###   ########.fr       */
+/*   Updated: 2026/12/16 16:13:12 by rodcaeta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,18 +22,69 @@ void	node_swap(t_node *a, t_node *b);
 	*b = temp;
 }
 
-void	sift_up(t_heap *heap, int i);
+static void	sift_down(t_heap *heap, int i)
+{
+	int best;
+	int right;
+
+	while (2 * i + 1 < heap->size)
+	{
+		best = 2 * i + 1;
+		right = best + 1;
+		if (right < heap->size
+			&& check_before(&heap->items[right], &heap->items[best]))
+			best = right;
+		if (check_before(&heap->items[best], &heap->items[i]))
+		{
+			node_swap(&heap->items[i], &heap->items[best]);
+			i = best;
+		}
+		else
+			break ;
+	}
+}
+
+static void	sift_up(t_heap *heap, int i)
 {
 	int parent;
 
 	while (i > 0)
 	{
 		parent = (i - 1) / 2;
+		if (!check_before(&heap->items[i], &heap->items[parent]))
+			break ;
+		node_swap(&heap->items[i], &heap[parent]);
+		i = parent;
 	}
 }
 
-void	sift_down();
+int		queue_push(t_heap *heap, t_coder *coder, long priority)
+{
+	int i;
 
-int		heap_push();
+	if (!heap || !coder || heap->size >= heap->capacity)
+		return (1);
+	i = heap->size;
+	heap->items[i].coder = coder;
+	heap->items[i].priority = priority;
+	heap->items[i].ticket = heap->next_ticket++;
+	heap->size++;
+	sift_up(heap, i);
+	return (0);
+}
 
-void	heap_pop();
+t_coder	*queue_pop(t_heap *heap)
+{
+	t_coder	*coder;
+
+	if (!heap || heap->size == 0)
+		return (NULL);
+	coder = heap->items[0].coder;
+	heap->size--;
+	if (heap->size > 0)
+	{
+		heap->items[0] = heap->items[heap->size];
+		sift_down(heap, 0);
+	}
+	return (coder);
+}

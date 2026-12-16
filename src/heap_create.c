@@ -6,7 +6,7 @@
 /*   By: rodcaeta <rodcaeta@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 15:42:02 by rodcaeta          #+#    #+#             */
-/*   Updated: 2026/12/15 17:32:36 by rodcaeta         ###   ########.fr       */
+/*   Updated: 2026/12/16 14:43:53 by rodcaeta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,5 +29,5 @@ int	check_before(t_node *a, t_node *b)
 {
 	if (a->priority != b->priority)
 		return (a->priority < b->priority);
-	return (a->ticket < b->ticket)
+	return (a->ticket < b->ticket);
 }

@@ -6,7 +6,7 @@
 /*   By: rodcaeta <rodcaeta@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 12:37:51 by rodcaeta          #+#    #+#             */
-/*   Updated: 2026/12/15 17:23:49 by rodcaeta         ###   ########.fr       */
+/*   Updated: 2026/12/16 16:08:12 by rodcaeta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,9 +33,9 @@ typedef enum	e_scheduler
 
 typedef struct	s_node
 {
+	t_coder		*coder;
 	long		priority;
 	long		ticket;
-	int			id;
 }				t_node;
 
 typedef struct	s_heap
@@ -89,6 +89,7 @@ void		print_array(t_coder *coders, t_dongle *dongles, int n);
 void		heap_clean(t_heap *heap);
 int			heap_init(t_heap *heap, int capacity);
 void		node_swap(t_node *a, t_node *b);
+int			check_before(t_node *a, t_node *b);
 
 
 #endif
