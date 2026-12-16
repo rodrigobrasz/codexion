@@ -6,7 +6,7 @@
 /*   By: rodcaeta <rodcaeta@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 12:37:51 by rodcaeta          #+#    #+#             */
-/*   Updated: 2026/12/16 17:01:31 by rodcaeta         ###   ########.fr       */
+/*   Updated: 2026/12/16 19:17:06 by rodcaeta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,21 +61,31 @@ typedef struct	s_dongle
 	long			avaliable_at;
 	int				occupied;
 	pthread_mutex_t	mutex;
-	pthread_cond_t	cond;	
+	pthread_cond_t	cond;
 	t_heap			heap;
-}					t_dongle;
+}				t_dongle;
 
 typedef struct	s_config
 {
-	int			n_coders;
 	int			time_to_burnout;
+	int			n_coders;
 	int			time_to_compile;
 	int			time_to_debug;
 	int			time_to_refactor;
 	int			n_compiles_requiered;
 	int			dongle_cooldown;
 	char		*scheduler;
-}				t_config;	
+}				t_config;
+
+typedef struct	s_sim
+{
+	t_coder			*coders;
+	t_dongle		*dongles;
+	t_heap			pending;
+	pthread_mutex_t	mutex;
+	pthread_cond_t	cond;
+}				t_sim;
+
 
 //parse
 void 		parse_param(int argc, char *argv);
