@@ -6,7 +6,7 @@
 /*   By: rodcaeta <rodcaeta@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 18:39:28 by rodcaeta          #+#    #+#             */
-/*   Updated: 2026/12/15 15:31:34 by rodcaeta         ###   ########.fr       */
+/*   Updated: 2026/12/15 17:10:15 by rodcaeta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,10 +17,16 @@ static int	init_dongle(t_dongle *dongle, int id)
 	dongle->id = id;
 	dongle->occupied = 0;
 	dongle->avaliable_at = 0;
-	if (pthread_mutex_init(&dongle->mutex, NULL) != 0)
+	if(heap_init(&dongle->heap, 2))
 		return (1);
+	if (pthread_mutex_init(&dongle->mutex, NULL) != 0)
+		return (heap_clean(&dongle->heap), 1);
 	if (pthread_cond_init(&dongle->cond, NULL) != 0)
-		return(pthread_mutex_destroy(&dongle->mutex), 1);
+	{
+		pthread_mutex_destroy(&dongle->mutex);
+		heap_clean(&dongle->heap);
+		return (1);
+	}
 	return (0);
 }
 
@@ -47,7 +53,7 @@ t_dongle *create_dongles(int n)
 
 
 t_coder *create_coders(t_dongle *dongles, int n)
-{
+{	
 	t_coder	*coders;
 	int		i;
 

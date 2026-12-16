@@ -6,7 +6,7 @@
 /*   By: rodcaeta <rodcaeta@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 15:42:02 by rodcaeta          #+#    #+#             */
-/*   Updated: 2026/12/15 16:18:21 by rodcaeta         ###   ########.fr       */
+/*   Updated: 2026/12/15 17:32:36 by rodcaeta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,16 +14,20 @@
 
 int	heap_init(t_heap *heap, int capacity)
 {
-	if (!heap)
+	if (!heap || capacity <= 0)
 		return (1);
-	heap->items = NULL;
-	heap->capacity = 0;
-	heap->size = 0;
-	if (heap->capacity <= 0)
-		return (1);
-	heap->capacity = capacity;
-	heap->items = malloc(sizeof(heap->items) * capacity);
+	heap->items = malloc(sizeof(t_node) * capacity);
 	if (!heap->items)
 		return (1);
+	heap->capacity = capacity;
+	heap->size = 0;
+	heap->next_ticket = 0;
 	return (0);
+}
+
+int	check_before(t_node *a, t_node *b)
+{
+	if (a->priority != b->priority)
+		return (a->priority < b->priority);
+	return (a->ticket < b->ticket)
 }

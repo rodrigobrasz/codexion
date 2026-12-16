@@ -6,7 +6,7 @@
 /*   By: rodcaeta <rodcaeta@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 12:37:51 by rodcaeta          #+#    #+#             */
-/*   Updated: 2026/12/15 16:19:43 by rodcaeta         ###   ########.fr       */
+/*   Updated: 2026/12/15 17:23:49 by rodcaeta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,15 +25,16 @@
 # define INT_ERROR "Invalid Number"
 # define SCHEDULER "fifo"
 
-typedef enum e_scheduler
+typedef enum	e_scheduler
 {
-	FIFO,
-	EDF
-}	t_scheduler;
+				FIFO,
+				EDF
+}				t_scheduler;
 
 typedef struct	s_node
 {
-	long		*priority;
+	long		priority;
+	long		ticket;
 	int			id;
 }				t_node;
 
@@ -42,7 +43,7 @@ typedef struct	s_heap
 	t_node		*items;
 	int			size;
 	int			capacity;
-	char		*scheduler;
+	long		next_ticket;
 }				t_heap;
 
 
@@ -64,29 +65,30 @@ typedef struct	s_dongle
 	long			avaliable_at;
 	int				occupied;
 	pthread_mutex_t	mutex;
-	pthread_cond_t	cond;
-	t_heap			*heap;
-}				t_dongle;
+	pthread_cond_t	cond;	
+	t_heap			heap;
+}					t_dongle;
 
 typedef struct		s_coders
 {
 	int				id;
-	t_dongle	*right_dongle;
-	t_dongle	*left_dongle;
+	t_dongle		*right_dongle;
+	t_dongle		*left_dongle;
 }					t_coder;
 
 //parse
-void parse_param(int argc, char *argv);
-int int_check(const char *str);
+void 		parse_param(int argc, char *argv);
+int			 int_check(const char *str);
 
-void			free_dongles(t_dongle *dongles, int n);
-t_coder 		*create_coders(t_dongle *dongles, int n);
-t_dongle 		*create_dongles(int n);
-void	print_array(t_coder *coders, t_dongle *dongles, int n);
+void		free_dongles(t_dongle *dongles, int n);
+t_coder 	*create_coders(t_dongle *dongles, int n);
+t_dongle 	*create_dongles(int n);
+void		print_array(t_coder *coders, t_dongle *dongles, int n);
 
 //heap
-void	heap_clean(t_heap *heap);
-int	heap_init(t_heap *heap, int capacity);
+void		heap_clean(t_heap *heap);
+int			heap_init(t_heap *heap, int capacity);
+void		node_swap(t_node *a, t_node *b);
 
 
 #endif
