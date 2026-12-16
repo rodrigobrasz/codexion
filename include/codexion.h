@@ -6,7 +6,7 @@
 /*   By: rodcaeta <rodcaeta@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 12:37:51 by rodcaeta          #+#    #+#             */
-/*   Updated: 2026/12/16 16:14:21 by rodcaeta         ###   ########.fr       */
+/*   Updated: 2026/12/16 16:18:41 by rodcaeta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,9 +27,16 @@
 
 typedef enum	e_scheduler
 {
-				FIFO,
-				EDF
+	FIFO,
+	EDF
 }				t_scheduler;
+
+typedef struct		s_coders
+{
+	int				id;
+	t_dongle		*right_dongle;
+	t_dongle		*left_dongle;
+}					t_coder;
 
 typedef struct	s_node
 {
@@ -69,12 +76,6 @@ typedef struct	s_dongle
 	t_heap			heap;
 }					t_dongle;
 
-typedef struct		s_coders
-{
-	int				id;
-	t_dongle		*right_dongle;
-	t_dongle		*left_dongle;
-}					t_coder;
 
 //parse
 void 		parse_param(int argc, char *argv);

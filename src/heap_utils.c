@@ -6,7 +6,7 @@
 /*   By: rodcaeta <rodcaeta@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 15:42:04 by rodcaeta          #+#    #+#             */
-/*   Updated: 2026/12/16 16:14:21 by rodcaeta         ###   ########.fr       */
+/*   Updated: 2026/12/16 16:18:41 by rodcaeta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,7 +53,7 @@ static void	sift_up(t_heap *heap, int i)
 		parent = (i - 1) / 2;
 		if (!check_before(&heap->items[i], &heap->items[parent]))
 			break ;
-		node_swap(&heap->items[i], &heap[parent]);
+		node_swap(&heap->items[i], &heap->items[parent]);
 		i = parent;
 	}
 }
