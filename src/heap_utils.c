@@ -6,14 +6,14 @@
 /*   By: rodcaeta <rodcaeta@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 15:42:04 by rodcaeta          #+#    #+#             */
-/*   Updated: 2026/12/16 16:13:12 by rodcaeta         ###   ########.fr       */
+/*   Updated: 2026/12/16 16:14:21 by rodcaeta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/codexion.h"
 
 
-void	node_swap(t_node *a, t_node *b);
+void	node_swap(t_node *a, t_node *b)
 {
 	t_node	temp;
 

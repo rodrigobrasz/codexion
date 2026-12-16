@@ -6,7 +6,7 @@
 /*   By: rodcaeta <rodcaeta@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 12:37:51 by rodcaeta          #+#    #+#             */
-/*   Updated: 2026/12/16 16:08:12 by rodcaeta         ###   ########.fr       */
+/*   Updated: 2026/12/16 16:14:21 by rodcaeta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,6 +90,7 @@ void		heap_clean(t_heap *heap);
 int			heap_init(t_heap *heap, int capacity);
 void		node_swap(t_node *a, t_node *b);
 int			check_before(t_node *a, t_node *b);
-
+t_coder		*queue_pop(t_heap *heap);
+int			queue_push(t_heap *heap, t_coder *coder, long priority);
 
 #endif
