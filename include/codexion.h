@@ -6,7 +6,7 @@
 /*   By: rodcaeta <rodcaeta@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 12:37:51 by rodcaeta          #+#    #+#             */
-/*   Updated: 2026/12/16 16:18:41 by rodcaeta         ###   ########.fr       */
+/*   Updated: 2026/12/16 17:01:31 by rodcaeta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,8 @@ typedef enum	e_scheduler
 	EDF
 }				t_scheduler;
 
+typedef struct s_dongle	t_dongle;
+
 typedef struct		s_coders
 {
 	int				id;
@@ -53,6 +55,15 @@ typedef struct	s_heap
 	long		next_ticket;
 }				t_heap;
 
+typedef struct	s_dongle
+{
+	int				id;
+	long			avaliable_at;
+	int				occupied;
+	pthread_mutex_t	mutex;
+	pthread_cond_t	cond;	
+	t_heap			heap;
+}					t_dongle;
 
 typedef struct	s_config
 {
@@ -64,18 +75,7 @@ typedef struct	s_config
 	int			n_compiles_requiered;
 	int			dongle_cooldown;
 	char		*scheduler;
-}				t_config;
-
-typedef struct	s_dongle
-{
-	int				id;
-	long			avaliable_at;
-	int				occupied;
-	pthread_mutex_t	mutex;
-	pthread_cond_t	cond;	
-	t_heap			heap;
-}					t_dongle;
-
+}				t_config;	
 
 //parse
 void 		parse_param(int argc, char *argv);
