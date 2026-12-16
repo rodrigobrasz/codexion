@@ -6,18 +6,18 @@
 /*   By: rodcaeta <rodcaeta@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 18:39:28 by rodcaeta          #+#    #+#             */
-/*   Updated: 2026/12/15 17:10:15 by rodcaeta         ###   ########.fr       */
+/*   Updated: 2026/12/16 17:41:55 by rodcaeta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/codexion.h"
 
-static int	init_dongle(t_dongle *dongle, int id)
+static int	init_dongle(t_dongle *dongle, int id, int capacity)
 {
 	dongle->id = id;
 	dongle->occupied = 0;
 	dongle->avaliable_at = 0;
-	if(heap_init(&dongle->heap, 2))
+	if(heap_init(&dongle->heap, capacity))
 		return (1);
 	if (pthread_mutex_init(&dongle->mutex, NULL) != 0)
 		return (heap_clean(&dongle->heap), 1);
@@ -44,7 +44,7 @@ t_dongle *create_dongles(int n)
 	i = 0;
 	while(i < n)
 	{
-		if (init_dongle(&dongles[i], i + 1))
+		if (init_dongle(&dongles[i], i + 1, n))
 			return (free_dongles(dongles, i), NULL);
 		i++;
 	}
