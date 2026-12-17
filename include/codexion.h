@@ -6,7 +6,7 @@
 /*   By: rodcaeta <rodcaeta@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 12:37:51 by rodcaeta          #+#    #+#             */
-/*   Updated: 2026/12/16 19:17:06 by rodcaeta         ###   ########.fr       */
+/*   Updated: 2026/12/17 14:43:09 by rodcaeta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,7 @@
 # include <stdlib.h>
 # include <string.h>
 # include <limits.h>
+#include <sys/time.h>
 
 # define ARG_ERROR "Wrong number of arguments: Expected 9 arguments"
 # define INT_ERROR "Invalid Number"
@@ -33,11 +34,15 @@ typedef enum	e_scheduler
 
 typedef struct s_dongle	t_dongle;
 
-typedef struct		s_coders
+typedef struct 		s_coders
 {
 	int				id;
 	t_dongle		*right_dongle;
 	t_dongle		*left_dongle;
+	pthread_t		thread;
+	struct s_sim	*sim;
+	long long		last_compile_start;
+	int				compile_count;
 }					t_coder;
 
 typedef struct	s_node
@@ -77,14 +82,20 @@ typedef struct	s_config
 	char		*scheduler;
 }				t_config;
 
-typedef struct	s_sim
+typedef struct		s_sim
 {
+	t_config		config;
 	t_coder			*coders;
 	t_dongle		*dongles;
 	t_heap			pending;
 	pthread_mutex_t	mutex;
 	pthread_cond_t	cond;
-}				t_sim;
+	pthread_t		monitor_thread;
+	long long		started_at;
+	int				stopped;
+	int				threads_created;
+	int				monitor_started;
+}					t_sim;
 
 
 //parse
@@ -103,5 +114,8 @@ void		node_swap(t_node *a, t_node *b);
 int			check_before(t_node *a, t_node *b);
 t_coder		*queue_pop(t_heap *heap);
 int			queue_push(t_heap *heap, t_coder *coder, long priority);
+long long	get_ms_time(void);
+void		log_burnout(t_sim *sim, int coder_id);
+
 
 #endif

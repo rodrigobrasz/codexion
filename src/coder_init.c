@@ -6,7 +6,7 @@
 /*   By: rodcaeta <rodcaeta@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 18:39:28 by rodcaeta          #+#    #+#             */
-/*   Updated: 2026/12/16 17:41:55 by rodcaeta         ###   ########.fr       */
+/*   Updated: 2026/12/17 13:39:44 by rodcaeta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,6 @@ static int	init_dongle(t_dongle *dongle, int id, int capacity)
 	return (0);
 }
 
-
 t_dongle *create_dongles(int n)
 {
 	t_dongle	*dongles;
@@ -51,37 +50,23 @@ t_dongle *create_dongles(int n)
 	return (dongles);
 }
 
-
-t_coder *create_coders(t_dongle *dongles, int n)
+t_coder *create_coders(t_sim *sim, t_dongle *dongles, int n)
 {	
 	t_coder	*coders;
 	int		i;
 
+	i = 0;
 	coders = malloc(sizeof(t_coder) * n);
 	if (!coders)
 		return (NULL);
-	i = 0;
+	memset(coders, 0, sizeof(t_coder) * n);
 	while(i < n)
 	{
 		coders[i].id = i + 1;
+		coders[i].sim = sim;
 		coders[i].left_dongle = &dongles[i];
 		coders[i].right_dongle = &dongles[(i + 1) % n];
 		i++;
 	}
-	print_array(coders, dongles, n);
 	return(coders);
-}
-
-void	print_array(t_coder *coders, t_dongle *dongles, int n)
-{
-	int i;
-
-	i = 0;
-	while(i < n)
-	{
-		printf("coder %d\n left: %d, right: %d\n", coders[i].id,
-		(int)(coders[i].left_dongle - dongles),
-		(int)(coders[i].right_dongle - dongles));
-		i++;
-	}
 }
