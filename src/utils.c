@@ -6,7 +6,7 @@
 /*   By: rodcaeta <rodcaeta@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 13:05:19 by rodcaeta          #+#    #+#             */
-/*   Updated: 2026/12/20 16:12:40 by rodcaeta         ###   ########.fr       */
+/*   Updated: 2026/12/20 16:50:07 by rodcaeta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ void ft_sleep(t_sim *sim, int ms)
 		usleep(500);
 }
 
-static long long get_priority(t_coder *coder)
+long long get_priority(t_coder *coder)
 {
 	if (strcmp(coder->sim->config.scheduler, "edf") != 0)
 		return (0);
