@@ -6,7 +6,7 @@
 /*   By: rodcaeta <rodcaeta@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 12:37:51 by rodcaeta          #+#    #+#             */
-/*   Updated: 2026/12/18 14:49:33 by rodcaeta         ###   ########.fr       */
+/*   Updated: 2026/12/20 16:07:53 by rodcaeta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -105,7 +105,6 @@ int			 int_check(const char *str);
 void		free_dongles(t_dongle *dongles, int n);
 t_coder 	*create_coders(t_dongle *dongles, int n);
 t_dongle 	*create_dongles(int n);
-void		print_array(t_coder *coders, t_dongle *dongles, int n);
 
 //heap
 void		heap_clean(t_heap *heap);
@@ -119,6 +118,8 @@ void		log_burnout(t_sim *sim, int coder_id);
 void		set_start(t_sim *sim);
 int 		is_stopped(t_sim *sim);
 int			wait_dongles(t_dongle *dongle, t_coder *coder);
+void		ft_sleep(t_sim *sim, int ms);
+void		log_state(t_sim *sim, int id, const char *msg);
 
 
 #endif

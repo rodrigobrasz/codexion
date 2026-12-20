@@ -6,7 +6,7 @@
 /*   By: rodcaeta <rodcaeta@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 13:05:19 by rodcaeta          #+#    #+#             */
-/*   Updated: 2026/12/17 16:12:23 by rodcaeta         ###   ########.fr       */
+/*   Updated: 2026/12/20 16:12:40 by rodcaeta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,10 +33,18 @@ void	set_start(t_sim *sim)
 	}
 }
 
-void	*coder_routine(void *arg)
+void ft_sleep(t_sim *sim, int ms)
 {
-	t_coder	*coder;
+	long long res;
 
-	coder = (t_coder *)arg;
-	while (!is_stopped(coder->sim))
+	res = get_ms_time() + ms;
+	while (!is_stopped(sim) && get_ms_time() < res)
+		usleep(500);
+}
+
+static long long get_priority(t_coder *coder)
+{
+	if (strcmp(coder->sim->config.scheduler, "edf") != 0)
+		return (0);
+	return (coder->last_compile_start + coder->sim->config.time_to_burnout);
 }
