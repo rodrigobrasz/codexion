@@ -6,7 +6,7 @@
 /*   By: rodcaeta <rodcaeta@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 12:37:51 by rodcaeta          #+#    #+#             */
-/*   Updated: 2026/12/17 14:43:09 by rodcaeta         ###   ########.fr       */
+/*   Updated: 2026/12/18 14:49:33 by rodcaeta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -116,6 +116,9 @@ t_coder		*queue_pop(t_heap *heap);
 int			queue_push(t_heap *heap, t_coder *coder, long priority);
 long long	get_ms_time(void);
 void		log_burnout(t_sim *sim, int coder_id);
+void		set_start(t_sim *sim);
+int 		is_stopped(t_sim *sim);
+int			wait_dongles(t_dongle *dongle, t_coder *coder);
 
 
 #endif

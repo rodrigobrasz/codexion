@@ -6,7 +6,7 @@
 /*   By: rodcaeta <rodcaeta@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 15:42:16 by rodcaeta          #+#    #+#             */
-/*   Updated: 2026/12/17 15:04:44 by rodcaeta         ###   ########.fr       */
+/*   Updated: 2026/12/17 15:36:43 by rodcaeta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,4 +79,19 @@ void	*monitor_routine(void *arg)
 		i++;
 	}
 	return (NULL);
+}
+
+void	thread_wakeup(t_sim *sim)
+{
+	int	i;
+
+	i = 0;
+	while (i < sim->config.n_coders)
+	{
+		pthread_mutex_lock(&sim->dongles[i].mutex);
+		pthread_cond_broadcast(&sim->dongles[i].cond);
+		pthrad_mutex_unlock(&sim->dongles[i].mutex);
+		i++;
+	}
+	
 }
