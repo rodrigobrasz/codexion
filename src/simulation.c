@@ -6,7 +6,7 @@
 /*   By: rodcaeta <rodcaeta@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 15:36:56 by rodcaeta          #+#    #+#             */
-/*   Updated: 2026/12/21 13:33:55 by rodcaeta         ###   ########.fr       */
+/*   Updated: 2026/12/21 13:35:18 by rodcaeta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ int	run_simulation(t_sim *sim)
 	int	status;
 
 	set_start(sim);
-	if (!pthread_create(&sim->monitor_thread, NULL, monitor_routine, sim) != 0)
+	if (pthread_create(&sim->monitor_thread, NULL, monitor_routine, sim) != 0)
 		return (1);
 	sim->threads_created = 1;
 	i = 0;
