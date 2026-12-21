@@ -24,3 +24,21 @@ void	log_state(t_sim *sim, int id, const char *msg)
 		printf("%lld %d %s\n", get_ms_time() - sim->started_at, id, msg);
 	pthread_mutex_unlock(&sim->mutex);
 }
+
+void	log_compile(t_coder *coder)
+{
+	t_sim	*sim;
+	long long time;
+
+	sim = coder->sim;
+	pthread_mutex_lock (&sim->mutex);
+	if (!sim->stopped)
+	{
+		coder->last_compile_start = get_ms_time();
+		time = coder->last_compile_start - sim->started_at;
+		printf("%lld %d has taken a dongle\n", time, coder->id);
+		printf("%lld %d has taken a dongle\n", time, coder->id);
+		printf("%lld %d is compiling\n", time, coder->id);
+	}
+	pthread_mutex_unlock(&sim->mutex);
+}

@@ -63,7 +63,7 @@ typedef struct	s_heap
 typedef struct	s_dongle
 {
 	int				id;
-	long			avaliable_at;
+	long long		avaliable_at;
 	int				occupied;
 	pthread_mutex_t	mutex;
 	pthread_cond_t	cond;
@@ -121,5 +121,7 @@ int 		check_stop(t_sim *sim);
 void		thread_wakeup(t_sim *sim);
 int			take_dongle(t_dongle *dongle, t_coder *coder);
 void		*monitor_routine(void *arg);
+void		log_dongle(t_coder *coder, int dongle_id, const char *action);
+void		log_compile(t_coder *coder);
 
 #endif

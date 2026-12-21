@@ -24,7 +24,8 @@ int parse_config(t_config *config, char **argv)
 	config->dongle_cooldown = int_check(argv[7]);
 	config->scheduler = argv[8];
 
-	if (config->n_coders <= 0 || config->time_to_burnout <= 0
+	if (config->n_coders <= 0 || config->n_coders >= 200
+		|| config->time_to_burnout <= 0
 		|| config->time_to_compile <= 0 || config->time_to_debug <= 0
 		|| config->time_to_refactor <= 0
 		|| config->n_compiles_requiered <= 0
@@ -45,7 +46,8 @@ int	main(int argc, char **argv)
 	if (argc != 9)
 		return(fprintf(stderr, "%s", ARG_ERROR), EXIT_FAILURE);
 	if (parse_config(&sim.config, argv))
-		return (fprintf(stderr, "Invalid configuration: expected positive numeric values"
+		return (fprintf(stderr, "Invalid configuration: number of coders must be less than 200, "
+									"expected positive numeric values"
 									" (cooldown may be zero) and scheduler fifo or edf\n"),
 									EXIT_FAILURE);
 	sim.dongles = create_dongles(sim.config.n_coders);
