@@ -6,7 +6,7 @@
 /*   By: rodcaeta <rodcaeta@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 12:37:51 by rodcaeta          #+#    #+#             */
-/*   Updated: 2026/12/20 16:50:07 by rodcaeta         ###   ########.fr       */
+/*   Updated: 2026/12/21 13:18:06 by rodcaeta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,10 +97,9 @@ typedef struct		s_sim
 	int				monitor_started;
 }					t_sim;
 
-void 		parse_param(int argc, char *argv);
 int			 int_check(const char *str);
 void		free_dongles(t_dongle *dongles, int n);
-t_coder 	*create_coders(t_dongle *dongles, int n);
+t_coder 	*create_coders(t_sim *sim, t_dongle *dongles, int n);
 t_dongle 	*create_dongles(int n);
 void		heap_clean(t_heap *heap);
 int			heap_init(t_heap *heap, int capacity);
@@ -116,6 +115,11 @@ void		ft_sleep(t_sim *sim, int ms);
 void		log_state(t_sim *sim, int id, const char *msg);
 void		release_dongle(t_dongle *dongle, int cooldown);
 long long	get_priority(t_coder *coder);
+int			run_simulation(t_sim *sim);
+void		*coder_routine(void *arg);
+int 		check_stop(t_sim *sim);
+void		thread_wakeup(t_sim *sim);
+int			take_dongle(t_dongle *dongle, t_coder *coder);
 
 
 #endif

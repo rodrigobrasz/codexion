@@ -47,13 +47,6 @@ static void compile(t_coder *coder)
 	pthread_mutex_unlock(&sim->mutex);
 }
 
-static	int can_take(t_dongle *dongle, t_coder *coder)
-{
-	return (!dongle->occupied
-		&& dongle->heap.items[0].coder == coder
-		&& get_ms_time() >= dongle->avaliable_at);
-}
-
 void	*coder_routine(void *arg)
 {
 	t_coder		*coder;

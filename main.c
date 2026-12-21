@@ -6,7 +6,7 @@
 /*   By: rodcaeta <rodcaeta@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 12:34:39 by rodcaeta          #+#    #+#             */
-/*   Updated: 2026/12/16 19:44:46 by rodcaeta         ###   ########.fr       */
+/*   Updated: 2026/12/21 13:17:06 by rodcaeta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,23 +38,26 @@ int parse_config(t_config *config, char **argv)
 
 int	main(int argc, char **argv)
 {
-	t_config		config;
-	t_dongle	*dongles;
-	t_coder			*coders;
-
+	t_sim	sim;
+	int		status;
+	
+	memset(&sim, 0, sizeof(sim));
 	if (argc != 9)
 		return(fprintf(stderr, "%s", ARG_ERROR), EXIT_FAILURE);
-	if (parse_config(&config, argv))
+	if (parse_config(&sim.config, argv))
 		return (fprintf(stderr, "Invalid configuration: expected positive numeric values"
-								" (cooldown may be zero) and scheduler fifo or edf\n"),
-								EXIT_FAILURE);
-	dongles = create_dongles(config.n_coders);
-	if (!dongles)
-		return(EXIT_FAILURE);
-	coders = create_coders(dongles, config.n_coders);
-	if (!coders)
-		return(free_dongles(dongles, config.n_coders), EXIT_FAILURE);
-	free(coders);
-	free_dongles(dongles, config.n_coders);
-	return (0);
+									" (cooldown may be zero) and scheduler fifo or edf\n"),
+									EXIT_FAILURE);
+	sim.dongles = create_dongles(sim.config.n_coders);
+	if (!sim.dongles)
+		return (EXIT_FAILURE);
+	sim.coders = create_coders(&sim, sim.dongles, sim.config.n_coders);
+	if (!sim.coders || pthread_mutex_init(&sim.mutex, NULL) != 0)
+		return (free(sim.coders),
+			free_dongles(sim.dongles, sim.config.n_coders), EXIT_FAILURE);
+	status = run_simulation(&sim);
+	pthread_mutex_destroy(&sim.mutex);
+	free (sim.coders);
+	free_dongles (sim.dongles, sim.config.n_coders);
+	return (status);
 }
