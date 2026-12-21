@@ -6,7 +6,7 @@
 /*   By: rodcaeta <rodcaeta@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 15:42:16 by rodcaeta          #+#    #+#             */
-/*   Updated: 2026/12/20 15:41:26 by rodcaeta         ###   ########.fr       */
+/*   Updated: 2026/12/21 13:22:19 by rodcaeta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ int is_stopped(t_sim *sim)
 {
 	int stop;
 
-	ptread_mutex_lock(&sim->mutex);
+	pthread_mutex_lock(&sim->mutex);
 	stop = sim->stopped;
 	pthread_mutex_unlock(&sim->mutex);
 	return (stop);
@@ -83,7 +83,7 @@ void	thread_wakeup(t_sim *sim)
 	{
 		pthread_mutex_lock(&sim->dongles[i].mutex);
 		pthread_cond_broadcast(&sim->dongles[i].cond);
-		pthrad_mutex_unlock(&sim->dongles[i].mutex);
+		pthread_mutex_unlock(&sim->dongles[i].mutex);
 		i++;
 	}
 	

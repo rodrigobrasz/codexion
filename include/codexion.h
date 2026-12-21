@@ -6,7 +6,7 @@
 /*   By: rodcaeta <rodcaeta@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 12:37:51 by rodcaeta          #+#    #+#             */
-/*   Updated: 2026/12/21 13:18:06 by rodcaeta         ###   ########.fr       */
+/*   Updated: 2026/12/21 13:28:04 by rodcaeta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -120,6 +120,6 @@ void		*coder_routine(void *arg);
 int 		check_stop(t_sim *sim);
 void		thread_wakeup(t_sim *sim);
 int			take_dongle(t_dongle *dongle, t_coder *coder);
-
+void		*monitor_routine(void *arg);
 
 #endif
