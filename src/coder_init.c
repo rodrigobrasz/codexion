@@ -17,20 +17,20 @@ static int	init_dongle(t_dongle *dongle, int id, int capacity)
 	dongle->id = id;
 	dongle->occupied = 0;
 	dongle->avaliable_at = 0;
-	if(heap_init(&dongle->heap, capacity))
+	if (heap_init(&dongle->heap, capacity))
 		return (1);
 	if (pthread_mutex_init(&dongle->mutex, NULL) != 0)
 		return (heap_clean(&dongle->heap), 1);
 	if (pthread_cond_init(&dongle->cond, NULL) != 0)
 	{
-		pthread_mutex_destroy(&dongle->mutex);
-		heap_clean(&dongle->heap);
+		pthread_mutex_destroy (&dongle->mutex);
+		heap_clean (&dongle->heap);
 		return (1);
 	}
 	return (0);
 }
 
-t_dongle *create_dongles(int n)
+t_dongle	*create_dongles(int n)
 {
 	t_dongle	*dongles;
 	int			i;
@@ -41,7 +41,7 @@ t_dongle *create_dongles(int n)
 	if (!dongles)
 		return (NULL);
 	i = 0;
-	while(i < n)
+	while (i < n)
 	{
 		if (init_dongle(&dongles[i], i + 1, n))
 			return (free_dongles(dongles, i), NULL);
@@ -50,8 +50,8 @@ t_dongle *create_dongles(int n)
 	return (dongles);
 }
 
-t_coder *create_coders(t_sim *sim, t_dongle *dongles, int n)
-{	
+t_coder	*create_coders(t_sim *sim, t_dongle *dongles, int n)
+{
 	t_coder	*coders;
 	int		i;
 
@@ -60,7 +60,7 @@ t_coder *create_coders(t_sim *sim, t_dongle *dongles, int n)
 	if (!coders)
 		return (NULL);
 	memset(coders, 0, sizeof(t_coder) * n);
-	while(i < n)
+	while (i < n)
 	{
 		coders[i].id = i + 1;
 		coders[i].sim = sim;
@@ -68,5 +68,5 @@ t_coder *create_coders(t_sim *sim, t_dongle *dongles, int n)
 		coders[i].right_dongle = &dongles[(i + 1) % n];
 		i++;
 	}
-	return(coders);
+	return (coders);
 }

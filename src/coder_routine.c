@@ -7,12 +7,12 @@
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 15:42:09 by rodcaeta          #+#    #+#             */
 /*   Updated: 2026/12/20 15:56:18 by rodcaeta         ###   ########.fr       */
-/*                                                                            */	
+/*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/codexion.h"
 
-static void single_coder(t_coder *coder)
+static void	single_coder(t_coder *coder)
 {
 	if (take_dongle(coder->left_dongle, coder))
 		return ;
@@ -21,7 +21,7 @@ static void single_coder(t_coder *coder)
 		usleep (500);
 }
 
-static int take_both(t_coder *coder, t_dongle *first, t_dongle *second)
+static int	both(t_coder *coder, t_dongle *first, t_dongle *second)
 {
 	if (take_dongle(first, coder))
 		return (1);
@@ -31,18 +31,31 @@ static int take_both(t_coder *coder, t_dongle *first, t_dongle *second)
 	return (0);
 }
 
-static void compile(t_coder *coder)
+static void	compile(t_coder *coder)
 {
-	t_sim *sim;
+	t_sim	*sim;
 
 	sim = coder->sim;
 	pthread_mutex_lock (&sim->mutex);
 	coder->last_compile_start = get_ms_time();
 	pthread_mutex_unlock (&sim->mutex);
 	ft_sleep(sim, sim->config.time_to_compile);
-	pthread_mutex_lock(&sim->mutex);
+	pthread_mutex_lock (&sim->mutex);
 	coder->compile_count++;
-	pthread_mutex_unlock(&sim->mutex);
+	pthread_mutex_unlock (&sim->mutex);
+}
+
+static void	debug_caller(t_coder *coder)
+{
+	int	cooldown;
+
+	cooldown = coder->sim->cooldown;
+	release_dongle(first, coder->sim->config.dongle_cooldown);
+	release_dongle(second, coder->sim->config.dongle_cooldown);
+	log_state (coder->sim, coder->id, "is debugging");
+	ft_sleep (coder->sim, coder->sim->config.time_to_debug);
+	log_state(coder->sim, coder->id, "is refactoring");
+	ft_sleep(coder->sim, coder->sim->config.time_to_refactor);
 }
 
 void	*coder_routine(void *arg)
@@ -63,15 +76,10 @@ void	*coder_routine(void *arg)
 	}
 	while (!is_stopped(coder->sim))
 	{
-		if (take_both(coder, first, second))
+		if (both(coder, first, second))
 			break ;
 		compile(coder);
-		release_dongle(first, coder->sim->config.dongle_cooldown);
-		release_dongle(second, coder->sim->config.dongle_cooldown);
-		log_state (coder->sim, coder->id, "is debugging");
-		ft_sleep (coder->sim, coder->sim->config.time_to_debug);
-		log_state(coder->sim, coder->id, "is refactoring");
-		ft_sleep(coder->sim, coder->sim->config.time_to_refactor);
+		debug_caller(coder);
 	}
 	return (NULL);
 }

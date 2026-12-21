@@ -14,21 +14,21 @@
 
 void	log_burnout(t_sim *sim, int coder_id)
 {
-	printf("%lld %d burned out\n", get_ms_time() - sim->started_at, coder_id);
+	printf ("%lld %d burned out\n", get_ms_time() - sim->started_at, coder_id);
 }
 
 void	log_state(t_sim *sim, int id, const char *msg)
 {
-	pthread_mutex_lock(&sim->mutex);
+	pthread_mutex_lock (&sim->mutex);
 	if (!sim->stopped)
 		printf("%lld %d %s\n", get_ms_time() - sim->started_at, id, msg);
-	pthread_mutex_unlock(&sim->mutex);
+	pthread_mutex_unlock (&sim->mutex);
 }
 
 void	log_compile(t_coder *coder)
 {
-	t_sim	*sim;
-	long long time;
+	t_sim		*sim;
+	long long	time;
 
 	sim = coder->sim;
 	pthread_mutex_lock (&sim->mutex);
@@ -43,20 +43,20 @@ void	log_compile(t_coder *coder)
 	pthread_mutex_unlock(&sim->mutex);
 }
 
-void start_log_compile(t_sim *sim, t_coder *coder)
+void	start_log_compile(t_sim *sim, t_coder *coder)
 {
-	long long now;
+	long long	now;
 
-	pthread_mutex_lock(&sim->mutex);
+	pthread_mutex_lock (&sim->mutex);
 	if (!sim->stopped)
 	{
 		now = get_ms_time();
 		coder->last_compile_start = now;
-		printf("%lld %d has taken a dongle\n",
+		printf ("%lld %d has taken a dongle\n",
 			now - sim->started_at, coder->id);
-		printf("%lld %d has taken a dongle\n",
+		printf ("%lld %d has taken a dongle\n",
 			now - sim->started_at, coder->id);
-		printf("%lld %d is compiling\n",
+		printf ("%lld %d is compiling\n",
 			now - sim->started_at, coder->id);
 	}
 	pthread_mutex_unlock(&sim->mutex);

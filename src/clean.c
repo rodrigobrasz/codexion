@@ -17,12 +17,12 @@ void	free_dongles(t_dongle *dongles, int n)
 	int	i;
 
 	i = 0;
-	while(i < n)
+	while (i < n)
 	{
-		heap_clean(&dongles[i].heap);
-		pthread_cond_destroy(&dongles[i].cond);
-		pthread_mutex_destroy(&dongles[i].mutex);
+		heap_clean (&dongles[i].heap);
+		pthread_cond_destroy (&dongles[i].cond);
+		pthread_mutex_destroy (&dongles[i].mutex);
 		i++;
 	}
-	free(dongles);
+	free (dongles);
 }

@@ -12,7 +12,6 @@
 
 #include "../include/codexion.h"
 
-
 void	node_swap(t_node *a, t_node *b)
 {
 	t_node	temp;
@@ -24,8 +23,8 @@ void	node_swap(t_node *a, t_node *b)
 
 static void	sift_down(t_heap *heap, int i)
 {
-	int best;
-	int right;
+	int	best;
+	int	right;
 
 	while (2 * i + 1 < heap->size)
 	{
@@ -46,7 +45,7 @@ static void	sift_down(t_heap *heap, int i)
 
 static void	sift_up(t_heap *heap, int i)
 {
-	int parent;
+	int	parent;
 
 	while (i > 0)
 	{
@@ -58,9 +57,9 @@ static void	sift_up(t_heap *heap, int i)
 	}
 }
 
-int		queue_push(t_heap *heap, t_coder *coder, long priority)
+int	queue_push(t_heap *heap, t_coder *coder, long priority)
 {
-	int i;
+	int	i;
 
 	if (!heap || !coder || heap->size >= heap->capacity)
 		return (1);

@@ -12,16 +12,16 @@
 
 #include "../include/codexion.h"
 
-static	int can_take(t_dongle *dongle, t_coder *coder)
+static	int	can_take(t_dongle *dongle, t_coder *coder)
 {
 	return (!dongle->occupied
 		&& dongle->heap.items[0].coder == coder
 		&& get_ms_time() >= dongle->avaliable_at);
 }
 
-static int wait_dongles(t_dongle *dongle, t_coder *coder)
+static int	wait_dongles(t_dongle *dongle, t_coder *coder)
 {
-	struct timespec time;
+	struct timespec	time;
 
 	if (dongle->occupied || dongle->heap.items[0].coder != coder)
 		return (pthread_cond_wait(&dongle->cond, &dongle->mutex));
@@ -30,7 +30,7 @@ static int wait_dongles(t_dongle *dongle, t_coder *coder)
 	return (pthread_cond_timedwait(&dongle->cond, &dongle->mutex, &time));
 }
 
-int take_dongle(t_dongle *dongle, t_coder *coder)
+int	take_dongle(t_dongle *dongle, t_coder *coder)
 {
 	int	stop;
 
@@ -49,9 +49,9 @@ int take_dongle(t_dongle *dongle, t_coder *coder)
 	return (stop);
 }
 
-void release_dongle(t_dongle *dongle, int cooldown)
+void	release_dongle(t_dongle *dongle, int cooldown)
 {
-	long long ready_at;
+	long long	ready_at;
 
 	ready_at = get_ms_time() + cooldown;
 	pthread_mutex_lock(&dongle->mutex);
@@ -61,9 +61,9 @@ void release_dongle(t_dongle *dongle, int cooldown)
 	pthread_mutex_unlock(&dongle->mutex);
 }
 
-long long get_priority(t_coder *coder)
+long long	get_priority(t_coder *coder)
 {
-	long long last;
+	long long	last;
 
 	if (strcmp(coder->sim->config.scheduler, "edf") != 0)
 		return (0);

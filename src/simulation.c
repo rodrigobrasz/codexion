@@ -18,7 +18,8 @@ int	run_simulation(t_sim *sim)
 	int	status;
 
 	set_start(sim);
-	if (pthread_create(&sim->monitor_thread, NULL, monitor_routine, sim) != 0)
+	if (pthread_create(&sim->monitor_thread, NULL,
+			monitor_routine, sim) != 0)
 		return (1);
 	sim->threads_created = 1;
 	i = 0;

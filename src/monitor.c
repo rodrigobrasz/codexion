@@ -12,13 +12,13 @@
 
 #include "../include/codexion.h"
 
-int is_stopped(t_sim *sim)
+int	is_stopped(t_sim *sim)
 {
-	int stop;
+	int	stop;
 
-	pthread_mutex_lock(&sim->mutex);
+	pthread_mutex_lock (&sim->mutex);
 	stop = sim->stopped;
-	pthread_mutex_unlock(&sim->mutex);
+	pthread_mutex_unlock (&sim->mutex);
 	return (stop);
 }
 
@@ -32,7 +32,7 @@ static int	check_coders(t_sim *sim, int *finish)
 	i = 0;
 	burn = 0;
 	*finish = 1;
-	while(i < sim->config.n_coders)
+	while (i < sim->config.n_coders)
 	{
 		if (sim->coders[i].compile_count < sim->config.n_compiles_requiered)
 			*finish = 0;
@@ -44,14 +44,14 @@ static int	check_coders(t_sim *sim, int *finish)
 	return (burn);
 }
 
-int check_stop(t_sim *sim)
+int	check_stop(t_sim *sim)
 {
 	int	burn;
 	int	finish;
-	int stop;
+	int	stop;
 
-	pthread_mutex_lock(&sim->mutex);
-	if(!sim->stopped)
+	pthread_mutex_lock (&sim->mutex);
+	if (!sim->stopped)
 	{
 		burn = check_coders(sim, &finish);
 		if (burn && !finish)
@@ -67,8 +67,8 @@ void	*monitor_routine(void *arg)
 {
 	t_sim	*sim;
 
-	sim = (t_sim*)arg;
-	while(!check_stop(sim))
+	sim = (t_sim *)arg;
+	while (!check_stop(sim))
 		usleep(500);
 	thread_wakeup(sim);
 	return (NULL);
@@ -86,5 +86,4 @@ void	thread_wakeup(t_sim *sim)
 		pthread_mutex_unlock(&sim->dongles[i].mutex);
 		i++;
 	}
-	
 }
