@@ -123,5 +123,6 @@ int			take_dongle(t_dongle *dongle, t_coder *coder);
 void		*monitor_routine(void *arg);
 void		log_dongle(t_coder *coder, int dongle_id, const char *action);
 void		log_compile(t_coder *coder);
+void 		start_log_compile(t_sim *sim, t_coder *coder);
 
 #endif

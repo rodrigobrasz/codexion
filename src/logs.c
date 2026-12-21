@@ -42,3 +42,22 @@ void	log_compile(t_coder *coder)
 	}
 	pthread_mutex_unlock(&sim->mutex);
 }
+
+void start_log_compile(t_sim *sim, t_coder *coder)
+{
+	long long now;
+
+	pthread_mutex_lock(&sim->mutex);
+	if (!sim->stopped)
+	{
+		now = get_ms_time();
+		coder->last_compile_start = now;
+		printf("%lld %d has taken a dongle\n",
+			now - sim->started_at, coder->id);
+		printf("%lld %d has taken a dongle\n",
+			now - sim->started_at, coder->id);
+		printf("%lld %d is compiling\n",
+			now - sim->started_at, coder->id);
+	}
+	pthread_mutex_unlock(&sim->mutex);
+}

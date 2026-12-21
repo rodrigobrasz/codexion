@@ -25,10 +25,9 @@ static int take_both(t_coder *coder, t_dongle *first, t_dongle *second)
 {
 	if (take_dongle(first, coder))
 		return (1);
-	log_state(coder->sim, coder->id, "has taken a dongle");
 	if (take_dongle(second, coder))
 		return (release_dongle(first, coder->sim->config.dongle_cooldown), 1);
-	log_state (coder->sim, coder->id, "has taken a dongle");
+	start_log_compile(coder->sim, coder);
 	return (0);
 }
 
@@ -40,7 +39,6 @@ static void compile(t_coder *coder)
 	pthread_mutex_lock (&sim->mutex);
 	coder->last_compile_start = get_ms_time();
 	pthread_mutex_unlock (&sim->mutex);
-	log_state(sim, coder->id, "is compiling");
 	ft_sleep(sim, sim->config.time_to_compile);
 	pthread_mutex_lock(&sim->mutex);
 	coder->compile_count++;
