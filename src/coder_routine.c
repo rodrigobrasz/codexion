@@ -6,7 +6,7 @@
 /*   By: rodcaeta <rodcaeta@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 15:42:09 by rodcaeta          #+#    #+#             */
-/*   Updated: 2026/12/20 15:56:18 by rodcaeta         ###   ########.fr       */
+/*   Updated: 2026/12/21 22:38:58 by rodcaeta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,9 +49,9 @@ static void	debug_caller(t_coder *coder)
 {
 	int	cooldown;
 
-	cooldown = coder->sim->cooldown;
-	release_dongle(first, coder->sim->config.dongle_cooldown);
-	release_dongle(second, coder->sim->config.dongle_cooldown);
+	cooldown = coder->sim->config.dongle_cooldown;
+	release_dongle(coder->left_dongle, cooldown);
+	release_dongle(coder->right_dongle, cooldown);
 	log_state (coder->sim, coder->id, "is debugging");
 	ft_sleep (coder->sim, coder->sim->config.time_to_debug);
 	log_state(coder->sim, coder->id, "is refactoring");

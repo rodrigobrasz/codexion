@@ -6,7 +6,7 @@
 /*   By: rodcaeta <rodcaeta@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 12:37:51 by rodcaeta          #+#    #+#             */
-/*   Updated: 2026/12/21 13:28:04 by rodcaeta         ###   ########.fr       */
+/*   Updated: 2026/12/22 07:50:05 by rodcaeta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -124,5 +124,6 @@ void		*monitor_routine(void *arg);
 void		log_dongle(t_coder *coder, int dongle_id, const char *action);
 void		log_compile(t_coder *coder);
 void		start_log_compile(t_sim *sim, t_coder *coder);
+void		print_config_error(void);
 
 #endif
