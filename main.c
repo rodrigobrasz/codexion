@@ -6,7 +6,7 @@
 /*   By: rodcaeta <rodcaeta@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 12:34:39 by rodcaeta          #+#    #+#             */
-/*   Updated: 2026/12/22 08:12:15 by rodcaeta         ###   ########.fr       */
+/*   Updated: 2026/12/22 14:16:57 by rodcaeta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,6 +36,28 @@ int	parse_config(t_config *config, char **argv)
 	return (0);
 }
 
+static int	init_scheduler(t_sim *sim)
+{
+	if (pthread_mutex_init(&sim->mutex, NULL) != 0)
+		return (1);
+	if (heap_init(&sim->pending, sim->config.n_coders) != 0)
+		return (pthread_mutex_destroy(&sim->mutex), 1);
+	if (pthread_cond_init(&sim->cond, NULL) != 0)
+	{
+		heap_clean(&sim->pending);
+		pthread_mutex_destroy(&sim->mutex);
+		return (1);
+	}
+	return (0);
+}
+
+static void	clean_scheduler(t_sim *sim)
+{
+	pthread_cond_destroy(&sim->cond);
+	heap_clean(&sim->pending);
+	pthread_mutex_destroy(&sim->mutex);
+}
+
 int	main(int argc, char **argv)
 {
 	t_sim	sim;
@@ -50,12 +72,12 @@ int	main(int argc, char **argv)
 	if (!sim.dongles)
 		return (EXIT_FAILURE);
 	sim.coders = create_coders(&sim, sim.dongles, sim.config.n_coders);
-	if (!sim.coders || pthread_mutex_init(&sim.mutex, NULL) != 0)
+	if (!sim.coders || init_scheduler(&sim))
 		return (free(sim.coders),
 			free_dongles(sim.dongles, sim.config.n_coders), EXIT_FAILURE);
 	status = run_simulation(&sim);
-	pthread_mutex_destroy(&sim.mutex);
-	free (sim.coders);
-	free_dongles (sim.dongles, sim.config.n_coders);
+	clean_scheduler(&sim);
+	free(sim.coders);
+	free_dongles(sim.dongles, sim.config.n_coders);
 	return (status);
 }
