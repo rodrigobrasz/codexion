@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   coder_routine2.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rodcaeta <rodcaeta@student.42lisboa.com    +#+  +:+       +#+        */
+/*   By: rodcaeta <rodcaeta@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 13:52:10 by rodcaeta          #+#    #+#             */
-/*   Updated: 2026/12/22 14:38:41 by rodcaeta         ###   ########.fr       */
+/*   Updated: 2026/12/22 16:14:38 by rodcaeta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/codexion.h"
 
-void wait_for_pair(t_sim *sim, t_coder *coder)
+void	wait_for_pair(t_sim *sim, t_coder *coder)
 {
 	long long		ready_at;
 	struct timespec	deadline;
@@ -30,7 +30,7 @@ void wait_for_pair(t_sim *sim, t_coder *coder)
 
 void	grant_pair(t_sim *sim, t_coder *coder)
 {
-	long long now;
+	long long	now;
 
 	now = get_ms_time();
 	queue_remove(&sim->pending, coder);
