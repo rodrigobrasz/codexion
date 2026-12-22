@@ -6,7 +6,7 @@
 /*   By: rodcaeta <rodcaeta@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 12:34:39 by rodcaeta          #+#    #+#             */
-/*   Updated: 2026/12/22 07:49:34 by rodcaeta         ###   ########.fr       */
+/*   Updated: 2026/12/22 08:12:15 by rodcaeta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,8 @@ int	parse_config(t_config *config, char **argv)
 		|| config->dongle_cooldown < 0)
 		return (1);
 	if (strcmp (config->scheduler, "fifo") != 0
-		&& strcmp (config->scheduler, "edf") != 0)
+		&& strcmp (config->scheduler, "edf") != 0
+		&& strcmp(config->scheduler, "lifo") != 0)
 		return (1);
 	return (0);
 }
