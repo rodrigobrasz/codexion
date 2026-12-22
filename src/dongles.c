@@ -6,7 +6,7 @@
 /*   By: rodcaeta <rodcaeta@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 14:34:41 by rodcaeta          #+#    #+#             */
-/*   Updated: 2026/12/21 12:55:43 by rodcaeta         ###   ########.fr       */
+/*   Updated: 2026/12/22 14:40:50 by rodcaeta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ int	take_dongle(t_dongle *dongle, t_coder *coder)
 	stop = is_stopped(coder->sim);
 	if (!stop)
 	{
-		queue_pop(&dongle->heap);
+		queue_remove(&dongle->heap, coder);
 		dongle->occupied = 1;
 	}
 	pthread_mutex_unlock(&dongle->mutex);

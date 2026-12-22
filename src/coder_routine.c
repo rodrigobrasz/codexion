@@ -6,7 +6,7 @@
 /*   By: rodcaeta <rodcaeta@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 15:42:09 by rodcaeta          #+#    #+#             */
-/*   Updated: 2026/12/22 14:05:26 by rodcaeta         ###   ########.fr       */
+/*   Updated: 2026/12/22 14:35:20 by rodcaeta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,6 +51,8 @@ void	*coder_routine(void *arg)
 	coder = (t_coder *)arg;
 	if (coder->right_dongle == coder->left_dongle)
 		return (single_coder(coder), NULL);
+	if (coder->id % 2 == 0)
+		usleep(1000);
 	while (!is_stopped(coder->sim))
 	{
 		if (take_pair(coder))

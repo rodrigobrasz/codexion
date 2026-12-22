@@ -6,7 +6,7 @@
 /*   By: rodcaeta <rodcaeta@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 12:37:51 by rodcaeta          #+#    #+#             */
-/*   Updated: 2026/12/22 14:09:37 by rodcaeta         ###   ########.fr       */
+/*   Updated: 2026/12/22 14:40:26 by rodcaeta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -105,7 +105,7 @@ void		heap_clean(t_heap *heap);
 int			heap_init(t_heap *heap, int capacity);
 void		node_swap(t_node *a, t_node *b);
 int			check_before(t_node *a, t_node *b);
-t_coder		*queue_pop(t_heap *heap);
+void		queue_remove(t_heap *heap, t_coder *coder);
 int			queue_push(t_heap *heap, t_coder *coder, long priority);
 long long	get_ms_time(void);
 void		log_burnout(t_sim *sim, int coder_id);
@@ -132,5 +132,6 @@ void		wait_for_pair(t_sim *sim, t_coder *coder);
 void		release_pair(t_coder *coder);
 int			take_pair(t_coder *coder);
 int			pair_can_start(t_sim *sim, t_coder *coder);
+int			pair_is_turn(t_sim *sim, t_coder *coder);
 
 #endif

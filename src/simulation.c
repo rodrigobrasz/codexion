@@ -6,7 +6,7 @@
 /*   By: rodcaeta <rodcaeta@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 15:36:56 by rodcaeta          #+#    #+#             */
-/*   Updated: 2026/12/22 07:49:50 by rodcaeta         ###   ########.fr       */
+/*   Updated: 2026/12/22 14:38:03 by rodcaeta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ static int	starting_coders(t_sim *sim)
 
 static void	break_simulation(t_sim *sim)
 {
-	pthread_mutex_unlock(&sim->mutex);
+	pthread_mutex_lock(&sim->mutex);
 	sim->stopped = 1;
 	pthread_mutex_unlock(&sim->mutex);
 	thread_wakeup(sim);

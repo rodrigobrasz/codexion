@@ -6,7 +6,7 @@
 /*   By: rodcaeta <rodcaeta@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 15:42:04 by rodcaeta          #+#    #+#             */
-/*   Updated: 2026/12/17 16:08:29 by rodcaeta         ###   ########.fr       */
+/*   Updated: 2026/12/22 14:36:51 by rodcaeta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,18 +72,19 @@ int	queue_push(t_heap *heap, t_coder *coder, long priority)
 	return (0);
 }
 
-t_coder	*queue_pop(t_heap *heap)
+void	queue_remove(t_heap *heap, t_coder *coder)
 {
-	t_coder	*coder;
+	int	i;
 
-	if (!heap || heap->size == 0)
-		return (NULL);
-	coder = heap->items[0].coder;
+	i = 0;
+	while (i < heap->size && heap->items[i].coder != coder)
+		i++;
+	if (i == heap->size)
+		return ;
 	heap->size--;
-	if (heap->size > 0)
-	{
-		heap->items[0] = heap->items[heap->size];
-		sift_down(heap, 0);
-	}
-	return (coder);
+	if (i == heap->size)
+		return ;
+	heap->items[i] = heap->items[heap->size];
+	sift_down(heap, i);
+	sift_up(heap, i);
 }

@@ -6,7 +6,7 @@
 /*   By: rodcaeta <rodcaeta@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 13:52:10 by rodcaeta          #+#    #+#             */
-/*   Updated: 2026/12/22 14:09:37 by rodcaeta         ###   ########.fr       */
+/*   Updated: 2026/12/22 14:38:41 by rodcaeta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,8 +18,7 @@ void wait_for_pair(t_sim *sim, t_coder *coder)
 	struct timespec	deadline;
 
 	ready_at = pair_ready_at(coder);
-	if (pair_is_turn(sim, coder) && pair_is_free(coder)
-		&& get_ms_time() < ready_at)
+	if (pair_is_turn(sim, coder) && pair_is_free(coder))
 	{
 		deadline.tv_sec = ready_at / 1000;
 		deadline.tv_nsec = (ready_at % 1000) * 1000000;
@@ -34,7 +33,8 @@ void	grant_pair(t_sim *sim, t_coder *coder)
 	long long now;
 
 	now = get_ms_time();
-	queue_pop(&sim->pending);
+	queue_remove(&sim->pending, coder);
+	pthread_cond_broadcast(&sim->cond);
 	coder->left_dongle->occupied = 1;
 	coder->right_dongle->occupied = 1;
 	coder->last_compile_start = now;
