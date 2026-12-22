@@ -6,7 +6,7 @@
 /*   By: rodcaeta <rodcaeta@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 15:42:16 by rodcaeta          #+#    #+#             */
-/*   Updated: 2026/12/21 13:22:19 by rodcaeta         ###   ########.fr       */
+/*   Updated: 2026/12/22 13:37:09 by rodcaeta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,7 @@ int	check_stop(t_sim *sim)
 	int	finish;
 	int	stop;
 
-	pthread_mutex_lock (&sim->mutex);
+	pthread_mutex_lock(&sim->mutex);
 	if (!sim->stopped)
 	{
 		burn = check_coders(sim, &finish);

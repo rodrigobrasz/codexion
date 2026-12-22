@@ -6,7 +6,7 @@
 /*   By: rodcaeta <rodcaeta@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 12:37:51 by rodcaeta          #+#    #+#             */
-/*   Updated: 2026/12/22 07:50:05 by rodcaeta         ###   ########.fr       */
+/*   Updated: 2026/12/22 14:09:37 by rodcaeta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -125,5 +125,12 @@ void		log_dongle(t_coder *coder, int dongle_id, const char *action);
 void		log_compile(t_coder *coder);
 void		start_log_compile(t_sim *sim, t_coder *coder);
 void		print_config_error(void);
+long long	pair_ready_at(t_coder *coder);
+int			pair_is_free(t_coder *coder);
+int			pair_is_turn(t_sim *sim, t_coder *coder);
+void		wait_for_pair(t_sim *sim, t_coder *coder);
+void		release_pair(t_coder *coder);
+int			take_pair(t_coder *coder);
+int			pair_can_start(t_sim *sim, t_coder *coder);
 
 #endif
