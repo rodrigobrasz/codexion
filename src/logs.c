@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   logs.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rodcaeta <rodcaeta@student.42lisboa.com    +#+  +:+       +#+        */
+/*   By: rodcaeta <rodcaeta@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 14:08:02 by rodcaeta          #+#    #+#             */
-/*   Updated: 2026/12/20 16:07:53 by rodcaeta         ###   ########.fr       */
+/*   Updated: 2026/12/26 09:01:06 by rodcaeta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,4 +60,12 @@ void	start_log_compile(t_sim *sim, t_coder *coder)
 			now - sim->started_at, coder->id);
 	}
 	pthread_mutex_unlock(&sim->mutex);
+}
+
+void	print_config_error(void)
+{
+	fprintf(stderr, "Invalid configuration: ");
+	fprintf(stderr, "number of coders must be less than 200, ");
+	fprintf(stderr, "expected positive numeric values ");
+	fprintf(stderr, "(cooldown may be zero) and scheduler fifo and edf\n");
 }

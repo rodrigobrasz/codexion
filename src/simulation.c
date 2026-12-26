@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   simulation.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rodcaeta <rodcaeta@student.42lisboa.com    +#+  +:+       +#+        */
+/*   By: rodcaeta <rodcaeta@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 15:36:56 by rodcaeta          #+#    #+#             */
-/*   Updated: 2026/12/22 14:38:03 by rodcaeta         ###   ########.fr       */
+/*   Updated: 2026/12/26 09:01:54 by rodcaeta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,14 +27,6 @@ static int	starting_coders(t_sim *sim)
 	return (i);
 }
 
-static void	break_simulation(t_sim *sim)
-{
-	pthread_mutex_lock(&sim->mutex);
-	sim->stopped = 1;
-	pthread_mutex_unlock(&sim->mutex);
-	thread_wakeup(sim);
-}
-
 static void	join_coders(t_sim *sim, int i)
 {
 	while (i > 0)
@@ -52,7 +44,12 @@ int	run_simulation(t_sim *sim)
 	sim->threads_created = 1;
 	created = starting_coders(sim);
 	if (created != sim->config.n_coders)
-		break_simulation(sim);
+	{
+		pthread_mutex_lock(&sim->mutex);
+		sim->stopped = 1;
+		pthread_mutex_unlock(&sim->mutex);
+		thread_wakeup(sim);
+	}
 	pthread_join(sim->monitor_thread, NULL);
 	join_coders(sim, created);
 	return (created != sim->config.n_coders);

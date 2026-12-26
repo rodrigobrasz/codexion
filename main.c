@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rodcaeta <rodcaeta@student.42lisboa.com    +#+  +:+       +#+        */
+/*   By: rodcaeta <rodcaeta@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 12:34:39 by rodcaeta          #+#    #+#             */
-/*   Updated: 2026/12/22 14:16:57 by rodcaeta         ###   ########.fr       */
+/*   Updated: 2026/12/26 07:41:02 by rodcaeta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ int	parse_config(t_config *config, char **argv)
 	config->n_compiles_requiered = int_check(argv[6]);
 	config->dongle_cooldown = int_check(argv[7]);
 	config->scheduler = argv[8];
-	if (config->n_coders <= 0 || config->n_coders >= 200
+	if (config->n_coders <= 0
 		|| config->time_to_burnout <= 0
 		|| config->time_to_compile <= 0 || config->time_to_debug <= 0
 		|| config->time_to_refactor <= 0
@@ -30,8 +30,7 @@ int	parse_config(t_config *config, char **argv)
 		|| config->dongle_cooldown < 0)
 		return (1);
 	if (strcmp (config->scheduler, "fifo") != 0
-		&& strcmp (config->scheduler, "edf") != 0
-		&& strcmp(config->scheduler, "lifo") != 0)
+		&& strcmp (config->scheduler, "edf") != 0)
 		return (1);
 	return (0);
 }

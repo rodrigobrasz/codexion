@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rodcaeta <rodcaeta@student.42lisboa.com    +#+  +:+       +#+        */
+/*   By: rodcaeta <rodcaeta@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 13:05:19 by rodcaeta          #+#    #+#             */
-/*   Updated: 2026/12/22 07:50:30 by rodcaeta         ###   ########.fr       */
+/*   Updated: 2026/12/26 09:00:56 by rodcaeta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,12 +40,4 @@ void	ft_sleep(t_sim *sim, int ms)
 	res = get_ms_time() + ms;
 	while (!is_stopped(sim) && get_ms_time() < res)
 		usleep(500);
-}
-
-void	print_config_error(void)
-{
-	fprintf(stderr, "Invalid configuration: ");
-	fprintf(stderr, "number of coders must be less than 200, ");
-	fprintf(stderr, "expected positive numeric values ");
-	fprintf(stderr, "(cooldown may be zero) and scheduler fifo and edf\n");
 }

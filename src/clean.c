@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   clean.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rodcaeta <rodcaeta@student.42lisboa.com    +#+  +:+       +#+        */
+/*   By: rodcaeta <rodcaeta@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 00:09:36 by rodcaeta          #+#    #+#             */
-/*   Updated: 2026/12/16 17:43:05 by rodcaeta         ###   ########.fr       */
+/*   Updated: 2026/12/26 09:13:18 by rodcaeta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,4 +25,15 @@ void	free_dongles(t_dongle *dongles, int n)
 		i++;
 	}
 	free (dongles);
+}
+
+void	heap_clean(t_heap *heap)
+{
+	if (!heap)
+		return ;
+	free(heap->items);
+	heap->capacity = 0;
+	heap->items = NULL;
+	heap->size = 0;
+	heap->next_ticket = 0;
 }
